@@ -45,7 +45,6 @@ To be able to stop a solver, the actual solving is executed in a separate proces
     }
 
 
-    --
     -- Kodkod
 
     abstract sig SATFactory { 
@@ -64,6 +63,7 @@ To be able to stop a solver, the actual solving is executed in a separate proces
     sig Solver {
        solver : SATFactory
     }
+
 ```
 
 ## Problem Description
@@ -112,10 +112,25 @@ Future SMT solvers will likely need a different API then the SATSolver API curre
 * A plugin solver must have a unique id
 * Plugins need metadata to verify that the version they were built against is compatible with the runtime of Alloy
 * Alloy must verify that a plugin is compiled against a compatible version
-* It must be possible to model the  CNF writer and other built-int features as plugins
+* It must be possible to model the  CNF writer and other built-in features as plugins.
+* It must be possible for a solver to decide to run in a thread instead of a process
+* It must be possible to add solvers as external system commands
 * It must be possible to disable a plugin
 * It must be possible to view a list of all installed plugins even if they do not contribute solvers
 * Plugins must use the Java services loader model to register 
 * An example workspace should be provided on Github that can act as template for a new solver
 * The solution must be prepared for other types of plugins, like parsers and visualizers.
-* It must be possible for a solver to run in a thread instead of a process
+
+## Technical Solution
+
+### Strategy 
+
+Alloy in the current state is a classic application that has started small and grown over time. The code currently intertwines implementation fully with API. It will therefore first be necessary to extract an API. This API should at least be sufficient to do test cases and the application code. 
+
+Since any changes are done mostly in free time we should not go for a big bang approach. The current code works and has proven itself. Therefore, the new API should be implemented on the current code base as is without trying to improve the existing code. The new API should then first be used in extending the test cases to get experience. If this works, a new GUI project should be created that leverages the new API and takes advantage of it.
+
+A new API should be completely defined with interfaces so that it will be easy to provide multiple implementations. This is mainly a boost for testing but it also provides significant benefits when different use cases arise. However, it mostly tends to simplify the code that uses the API since it cannot rely on implementation details.
+
+Over time, the provider of the new API can then be migrated from the existing code base to newer implementations.
+
+
