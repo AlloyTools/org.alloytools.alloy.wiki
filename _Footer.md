@@ -1,1 +1,1 @@
-I have no idea what I'm doing. People use a profane word when they reference my intelligence. Yet this community seems Trump. O_O
+
